@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taylor Swift Rumor Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE work: a calm fact-check, not gossip
+   IDEA a tabloid fact-check desk: the rumour, the verdict stamp, the receipts
+   PICTURE betting odds over time, one line per day, verdict stamp beside it
+   COLOUR newsprint white, black ink, dress pink #e4007c for the key line; night #121014
+   TYPE Anton (headline lettering) + Inter
+   LAYOUT laptop: verdict + figures left, odds chart right; phone: title, chart, figures, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#111111,#f2eef2);--soft:light-dark(#5b5560,#b3aab6);--line:light-dark(#dcd6dc,#3a3340);--panel:light-dark(#f6f2f5,#1d1920);--pink:light-dark(#d1006f,#ff5aa9);--grey:light-dark(#8b8590,#8d8592);--ok:light-dark(#0b6b3a,#5fd49a);--no:light-dark(#b3261e,#ff7b72)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--pink);text-underline-offset:3px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:6px solid var(--ink)}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.upd{color:var(--soft);font-size:14px;margin:10px 0 0}
+.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);margin-top:22px;align-items:stretch}
+.stamp{display:inline-block;border:4px solid var(--no);color:var(--no);font:28px/1 Anton,Impact,sans-serif;padding:10px 16px;transform:rotate(-3deg);margin:6px 0 16px}
+.lead{font-size:17px;margin:0 0 18px;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.fg{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.fg b{display:block;font:clamp(30px,4vw,40px)/1 Anton,Impact,sans-serif;white-space:nowrap}
+.fg span{font-size:13px;color:var(--soft);display:block;margin-top:6px}
+.fg .ch{color:var(--pink);font-weight:600}
+.chart{background:var(--panel);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column}
+.chart h3{margin:0 0 4px;font-size:16px}
+.chart p{margin:0;font-size:13px;color:var(--soft)}
+.fig{position:relative;min-height:300px;flex:1;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-top:8px}
+.key i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:0 0 18px 16px;position:relative}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;background:var(--bg);border:3px solid var(--pink);border-radius:50%}
+.tl time{font-weight:700;white-space:nowrap}
+.tl b{display:block}
+.tl small{color:var(--soft);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.col{border-top:4px solid var(--ink);padding-top:10px}
+.col h3{margin:0 0 4px;font-size:18px}
+.col p.sum{margin:0 0 12px;color:var(--soft);font-size:15px}
+blockquote{margin:0 0 12px;padding:0 0 0 12px;border-left:3px solid var(--pink)}
+blockquote p{margin:0}
+blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 8px;border:2px solid currentColor;white-space:nowrap}
+.t-no{color:var(--no)}.t-un{color:var(--pink)}.t-ok{color:var(--ok)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.log time{font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.note{font-size:14px;color:var(--soft)}
+.note ul{padding-left:18px;margin:6px 0}
+footer{border-top:6px solid var(--ink)}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.first{grid-template-columns:minmax(0,1fr)}.chart{order:-1}}
+@media(max-width:600px){.fig{min-height:240px}.tl li,.log li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1 id="title">Is Taylor Swift pregnant?</h1>
+  <p class="upd" id="upd"></p>
+  <div class="first">
+    <div>
+      <div class="stamp" id="stamp"></div>
+      <p class="lead" id="lead"></p>
+      <div class="figs" id="figs"></div>
+    </div>
+    <div class="chart">
+      <h3>Polymarket odds of a pregnancy, by search</h3>
+      <p>Each point is one search. Betting odds reflect the rumours, not evidence.</p>
+      <div class="fig"><svg id="odds" role="img" aria-label="Polymarket odds over time"></svg></div>
+      <div class="key"><span><i style="background:var(--pink)"></i>Before 2027</span><span><i style="background:var(--grey)"></i>Before 2028</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>What set the rumours off</h2>
+    <ol class="tl" id="tl"></ol>
+  </div>
+  <div>
+    <h2>Claims checked</h2>
+    <table class="stack"><thead><tr><th>Claim</th><th>Status</th><th>Why</th></tr></thead><tbody id="claims"></tbody></table>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Who is saying what</h2>
+  <div class="cols" id="voices"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Daily log</h2>
+  <ul class="log" id="log"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap note"><p id="foot"></p></div></footer>
+
+<script id="data" type="application/json">
+{
+  "updated": "2026-12-04",
+  "updatedLabel": "Friday, December 4, 2026",
+  "verdict": "Not confirmed",
+  "lead": "Neither Taylor Swift, Travis Kelce nor her rep has said anything about a pregnancy. Newsweek reports there is no public evidence, and the talk still rests on a gala dress and a sweater from this week.",
+  "figures": [
+    {
+      "value": "23%",
+      "label": "Polymarket: pregnant before 2027",
+      "change": "up 17 pts this month"
+    },
+    {
+      "value": "72%",
+      "label": "Polymarket: pregnant before 2028",
+      "change": "down 1.5 pts today"
+    },
+    {
+      "value": "0",
+      "label": "Statements from Swift, Kelce or her rep",
+      "change": "rep declined to comment"
+    }
+  ],
+  "odds": [
+    {
+      "label": "Nov 4",
+      "y27": 6,
+      "y28": null,
+      "note": "about; worked back from the monthly change"
+    },
+    {
+      "label": "Dec 4 a.m.",
+      "y27": 29,
+      "y28": 72
+    },
+    {
+      "label": "Dec 4 p.m.",
+      "y27": 24,
+      "y28": 72
+    },
+    {
+      "label": "Dec 4",
+      "y27": 23,
+      "y28": 72
+    }
+  ],
+  "timeline": [
+    {
+      "date": "Nov 18",
+      "title": "CMA Awards comeback",
+      "text": "Fans guessed her teased GMA \"big announcement\" was a baby. It was her first CMA performance in 13 years.",
+      "src": "Yahoo",
+      "url": "https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-pregnant-202413417.html"
+    },
+    {
+      "date": "Dec 2",
+      "title": "Pink Valentino dress at THR gala",
+      "text": "A looser pastel-pink mini dress at the Women in Entertainment gala started the current wave.",
+      "src": "StyleCaster",
+      "url": "https://stylecaster.com/entertainment/celebrity-news/1234975260/taylor-swift-pregnancy-rumors/"
+    },
+    {
+      "date": "Dec 3",
+      "title": "Baggy sweater at Chiefs vs Rams",
+      "text": "An oversized knit sweater and a water bottle at Kelce's game sent speculation into overdrive.",
+      "src": "Page Six",
+      "url": "https://pagesix.com/2026/12/03/entertainment/taylor-swift-sparks-rampant-pregnancy-speculation-among-fans-after-sporting-very-baggy-sweater-to-travis-kelces-chiefs-game/"
+    },
+    {
+      "date": "Dec 4",
+      "title": "Tabloids and pundits pile on",
+      "text": "The New York Post's sweater story led the X conversation; Megyn Kelly ran a segment on her \"possible pregnancy\".",
+      "src": "@nypost on X",
+      "url": "https://x.com/nypost/status/2128691720627929235"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Taylor Swift is pregnant",
+      "status": "Unconfirmed",
+      "kind": "un",
+      "why": "No statement from Swift, Kelce or her rep; her rep did not respond to Page Six or the Daily Mail.",
+      "url": "https://www.dailymail.com/lifestyle/fashion/article-16345571/taylor-swift-pregnancy-rumors-pregnant-expecting-clothing-brand.html"
+    },
+    {
+      "claim": "Swift \"just responded\" to the rumours",
+      "status": "No evidence",
+      "kind": "no",
+      "why": "Her only X post this month is about her THR interview with Julia Roberts.",
+      "url": "https://x.com/taylorswift13/status/2128273056179065000"
+    },
+    {
+      "claim": "The GMA \"big announcement\" was a baby",
+      "status": "False",
+      "kind": "no",
+      "why": "It was her return to the CMA Awards.",
+      "url": "https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-pregnant-202413417.html"
+    },
+    {
+      "claim": "Swift revealed a pregnancy at the Women in Entertainment gala",
+      "status": "False",
+      "kind": "no",
+      "why": "A viral YouTube video makes this claim, but Newsweek reports neither Swift nor Kelce has announced a pregnancy.",
+      "url": "https://www.newsweek.com/taylor-swift-video-sparks-debate-over-pregnancy-speculation-12794533"
+    }
+  ],
+  "voices": [
+    {
+      "group": "Her fans",
+      "summary": "Mostly shutting the speculation down and talking about the outfit instead.",
+      "quotes": [
+        {
+          "q": "I think it's incredibly rude to speculate about a woman being pregnant or not.",
+          "who": "u/Maximum-Two-768 on r/TaylorSwift",
+          "url": "https://www.reddit.com/r/TaylorSwift/comments/1yb5v4x/taylor_swift_arrives_at_thrs_womeninentertainment/"
+        },
+        {
+          "q": "She's wearing Valentino in case anyone is curious!",
+          "who": "u/Spicyoneybutterchips on r/TaylorSwift",
+          "url": "https://reddit.com/r/TaylorSwift/comments/1yb5v4x/taylor_swift_arrives_at_thrs_womeninentertainment/19tj0c9j2wlfl/"
+        }
+      ]
+    },
+    {
+      "group": "Her critics",
+      "summary": "Folding the rumour into a month of backlash over the Vanity Fair profile, her gala speech and her exes.",
+      "quotes": [
+        {
+          "q": "Didn't Matty and Gabbriette just announce their pregnancy!? And here comes Taylor Swift wearing the most covered up possibly pregnant looking dress.",
+          "who": "@imthattvgirl on X",
+          "url": "https://x.com/imthattvgirl/status/2128230344281423905"
+        },
+        {
+          "q": "Taylor Swift's childlike haircut and possible pregnancy",
+          "who": "Megyn Kelly on YouTube (video title)",
+          "url": "https://www.youtube.com/watch?v=ku9vAMV5Z7A"
+        }
+      ]
+    },
+    {
+      "group": "Media and rumour accounts",
+      "summary": "Tabloids drive most of it; small accounts post clickbait claiming she responded.",
+      "quotes": [
+        {
+          "q": "Taylor Swift sparks rampant pregnancy speculation among fans after sporting 'very baggy' sweater to Travis Kelce's Chiefs game",
+          "who": "@nypost on X",
+          "url": "https://x.com/nypost/status/2128691720627929235"
+        },
+        {
+          "q": "TAYLOR SWIFT JUST RESPONDED TO THE PREGNANCY RUMORS.",
+          "who": "@endless_real on X (unsupported)",
+          "url": "https://x.com/endless_real/status/2128537075267821873"
+        }
+      ]
+    }
+  ],
+  "log": [
+    {
+      "date": "Dec 4",
+      "text": "First tracker run. Rumours peaked after the Dec 2 gala dress and the Dec 3 sweater. No confirmation anywhere. Polymarket before-2027 odds fell from 29% to 24% between the morning and evening searches."
+    },
+    {
+      "date": "Dec 4",
+      "text": "No new developments. Polymarket before-2027 odds 23% (24% at the last check), before-2028 72%, down 1.5 pts today. Newsweek says there is no public evidence of a pregnancy; a YouTube video claiming she announced one at the gala is unsupported."
+    }
+  ],
+  "method": "Updated once a day by Claude running the last30days research skill: it searches the past 30 days of Reddit, X, YouTube, Hacker News, Polymarket and news feeds, then checks the news for any statement from Swift, Kelce or her rep.",
+  "coverage": [
+    "Reddit blocks its own search from this network, so Reddit comes from the Taylor Swift forums and an archive service.",
+    "TikTok and Instagram are not searched yet (they need a ScrapeCreators key).",
+    "X runs through a logged-in Firefox session; if that login lapses, X drops out."
+  ],
+  "footer": "Built from public posts, articles and prediction-market odds. Quotes are short excerpts attributed to their authors. Nothing here is a confirmed fact unless the Claims table says so."
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(String(u||''))?esc(u):'#';
+const $=id=>document.getElementById(id);
+$('upd').textContent='Updated '+D.updatedLabel;
+$('stamp').textContent=D.verdict;
+$('lead').textContent=D.lead;
+$('figs').innerHTML=D.figures.map(f=>`<div class="fg"><b>${esc(f.value)}</b><span>${esc(f.label)}</span><span class="ch">${esc(f.change)}</span></div>`).join('');
+$('tl').innerHTML=D.timeline.map(t=>`<li><time>${esc(t.date)}</time><div><b>${esc(t.title)}</b>${esc(t.text)} <small><a href="${safe(t.url)}">${esc(t.src)}</a></small></div></li>`).join('');
+$('claims').innerHTML=D.claims.map(c=>`<tr><td data-l="Claim">${esc(c.claim)}</td><td data-l="Status"><span class="tag t-${esc(c.kind)}">${esc(c.status)}</span></td><td data-l="Why">${esc(c.why)} <a href="${safe(c.url)}">Source</a></td></tr>`).join('');
+$('voices').innerHTML=D.voices.map(v=>`<div class="col"><h3>${esc(v.group)}</h3><p class="sum">${esc(v.summary)}</p>${v.quotes.map(q=>`<blockquote><p>"${esc(q.q)}"</p><cite><a href="${safe(q.url)}">${esc(q.who)}</a></cite></blockquote>`).join('')}</div>`).join('');
+$('log').innerHTML=D.log.slice().reverse().map(l=>`<li><time>${esc(l.date)}</time><span>${esc(l.text)}</span></li>`).join('');
+$('foot').textContent=D.footer;
+const s=$('odds');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const P=D.odds,n=P.length,L=40,R=W<520?44:64,T=18,B=34;
+  const x=i=>n<2?(L+W-R)/2:L+i*(W-L-R)/(n-1);
+  const y=v=>T+(1-v/100)*(H-T-B);
+  let g='';
+  for(const v of [0,25,50,75,100]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;}
+  const step=W<520?Math.ceil(n/3):Math.ceil(n/6);
+  P.forEach((p,i)=>{if(i%step===0||i===n-1)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle">${esc(p.label)}</text>`;});
+  const line=(k,col,w)=>{const pts=P.map((p,i)=>p[k]==null?null:[x(i),y(p[k])]).filter(Boolean);if(!pts.length)return '';
+    let o=`<polyline fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" points="${pts.map(q=>q.join(',')).join(' ')}"/>`;
+    o+=pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${w+1.5}" fill="${col}"/>`).join('');
+    const last=P.map(p=>p[k]).filter(v=>v!=null).pop(),lp=pts[pts.length-1];
+    o+=`<text x="${lp[0]+10}" y="${lp[1]+5}" font-weight="700" style="fill:${col}">${esc(last)}%</text>`;return o;};
+  g+=line('y28','var(--grey)',2)+line('y27','var(--pink)',4);
+  s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
