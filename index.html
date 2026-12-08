@@ -117,25 +117,25 @@ footer{border-top:6px solid var(--ink)}
 
 <script id="data" type="application/json">
 {
-  "updated": "2026-12-07",
-  "updatedLabel": "Monday, December 7, 2026",
+  "updated": "2026-12-08",
+  "updatedLabel": "Tuesday, December 8, 2026",
   "verdict": "Not confirmed",
-  "lead": "Still no statement from Taylor Swift, Travis Kelce or her rep. Her Dec 6 appearance at a Toy Story 5 screening in a fitted black dress set off a new round of speculation, and Newsweek says there is no public evidence of a pregnancy.",
+  "lead": "Still no statement from Taylor Swift, Travis Kelce or her rep. Talk now centres on a possible announcement around her Dec 13 birthday, while viral videos claiming Kelce confirmed a pregnancy are not backed by any reputable outlet.",
   "figures": [
     {
-      "value": "24%",
+      "value": "30%",
       "label": "Polymarket: pregnant before 2027",
-      "change": "up 15.5 pts this week"
+      "change": "up 21 pts this week"
     },
     {
-      "value": "86%",
+      "value": "79%",
       "label": "Polymarket: pregnant before 2028",
-      "change": "up 3.5 pts today"
+      "change": "down 7.5 pts today"
     },
     {
       "value": "0",
       "label": "Statements from Swift, Kelce or her rep",
-      "change": "none found Dec 7"
+      "change": "none found Dec 8"
     }
   ],
   "odds": [
@@ -174,6 +174,11 @@ footer{border-top:6px solid var(--ink)}
       "label": "Dec 7",
       "y27": 24,
       "y28": 86
+    },
+    {
+      "label": "Dec 8",
+      "y27": 30,
+      "y28": 79
     }
   ],
   "timeline": [
@@ -239,14 +244,14 @@ footer{border-top:6px solid var(--ink)}
       "claim": "Taylor Swift is pregnant",
       "status": "Unconfirmed",
       "kind": "un",
-      "why": "No statement from Swift, Kelce or her rep. Newsweek (Dec 7 check) says there is no public evidence and neither has announced a pregnancy.",
+      "why": "No statement from Swift, Kelce or her rep as of Dec 8. Newsweek says there is no public evidence and neither has announced a pregnancy.",
       "url": "https://www.newsweek.com/taylor-swift-video-sparks-debate-over-pregnancy-speculation-12794533"
     },
     {
       "claim": "Swift \"just responded\" to the rumours",
       "status": "No evidence",
       "kind": "no",
-      "why": "Checked again Dec 7: her only X post this month is still the one about her THR interview with Julia Roberts.",
+      "why": "Checked again Dec 8: her only X post this month is still the one about her THR interview with Julia Roberts.",
       "url": "https://x.com/taylorswift13/status/2128273056179065000"
     },
     {
@@ -290,6 +295,13 @@ footer{border-top:6px solid var(--ink)}
       "kind": "un",
       "why": "HELLO! reported a lip reader's take on a chat at the Chiefs game; the reading is unverified and nobody involved has confirmed it.",
       "url": "https://www.hellomagazine.com/us/939252/taylor-swifts-loaded-exchange-with-friend-caught-on-camera/"
+    },
+    {
+      "claim": "Travis Kelce confirmed she is two months pregnant",
+      "status": "No evidence",
+      "kind": "no",
+      "why": "A YouTube video title makes this claim; no reputable outlet reports any statement from Kelce, and checks on Dec 8 found none.",
+      "url": "https://www.youtube.com/watch?v=MyK_8-sDwfU"
     }
   ],
   "voices": [
@@ -362,14 +374,17 @@ footer{border-top:6px solid var(--ink)}
     {
       "date": "Dec 7",
       "text": "No statement from Swift, Kelce or her rep. Her Dec 6 Toy Story 5 screening appearance drove a new wave of posts, and a lip-read clip from the Chiefs game is circulating unverified. Polymarket before-2027 odds 24% (up 15.5 pts this week), before-2028 86% (up 3.5 pts today)."
+    },
+    {
+      "date": "Dec 8",
+      "text": "No statement from Swift, Kelce or her rep. Page Six and RNZ covered fan expectations of a birthday announcement, and a viral video falsely claims Kelce confirmed a pregnancy. Polymarket before-2027 odds 30% (up 21 pts this week), before-2028 79% (down 7.5 pts today)."
     }
   ],
   "method": "Updated once a day by Claude running the last30days research skill: it searches the past 30 days of Reddit, X, YouTube, Hacker News, Polymarket and news feeds, then checks the news for any statement from Swift, Kelce or her rep.",
   "coverage": [
     "Reddit blocks its own search from this network, so Reddit comes from the Taylor Swift forums and an archive service.",
     "TikTok and Instagram are not searched yet (they need a ScrapeCreators key).",
-    "X runs through a logged-in Firefox session; if that login lapses, X drops out.",
-    "YouTube search was only partly working on Dec 7, so fewer videos were checked."
+    "X runs through a logged-in Firefox session; if that login lapses, X drops out."
   ],
   "footer": "Built from public posts, articles and prediction-market odds. Quotes are short excerpts attributed to their authors. Nothing here is a confirmed fact unless the Claims table says so."
 }
