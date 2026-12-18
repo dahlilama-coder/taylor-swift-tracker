@@ -117,25 +117,25 @@ footer{border-top:6px solid var(--ink)}
 
 <script id="data" type="application/json">
 {
-  "updated": "2026-12-17",
-  "updatedLabel": "Thursday, December 17, 2026",
+  "updated": "2026-12-18",
+  "updatedLabel": "Friday, December 18, 2026",
   "verdict": "Not confirmed",
-  "lead": "Still no statement from Taylor Swift, Travis Kelce or her rep confirming or denying a pregnancy. Kelce talked about a parenting phrase he wants to use with his future kids on his podcast, which Sports Illustrated notes is not an announcement; Polymarket odds of a pregnancy before 2027 are at 14%.",
+  "lead": "Still no statement from Taylor Swift, Travis Kelce or her rep confirming or denying a pregnancy. A viral X post claiming the couple left a hospital after a pregnancy checkup is not backed by any reputable outlet; Polymarket odds of a pregnancy before 2027 are at 14%.",
   "figures": [
     {
       "value": "14%",
       "label": "Polymarket: pregnant before 2027",
-      "change": "down 8 pts this week"
+      "change": "down 8.5 pts this week"
     },
     {
-      "value": "78%",
+      "value": "76%",
       "label": "Polymarket: pregnant before 2028",
-      "change": "down 9 pts this week"
+      "change": "down 7.5 pts this week"
     },
     {
       "value": "0",
       "label": "Statements from Swift, Kelce or her rep",
-      "change": "none confirming or denying, Dec 17"
+      "change": "none confirming or denying, Dec 18"
     }
   ],
   "odds": [
@@ -224,6 +224,11 @@ footer{border-top:6px solid var(--ink)}
       "label": "Dec 17",
       "y27": 14,
       "y28": 78
+    },
+    {
+      "label": "Dec 18",
+      "y27": 14,
+      "y28": 76
     }
   ],
   "timeline": [
@@ -289,8 +294,15 @@ footer{border-top:6px solid var(--ink)}
       "claim": "Taylor Swift is pregnant",
       "status": "Unconfirmed",
       "kind": "un",
-      "why": "No statement from Swift, Kelce or her rep as of Dec 17. CNN says Swift has not publicly addressed the buzz, and reps for Swift and Kelce did not immediately respond to its request for comment.",
+      "why": "No statement from Swift, Kelce or her rep as of Dec 18. CNN says Swift has not publicly addressed the buzz, and reps for Swift and Kelce did not immediately respond to its request for comment.",
       "url": "https://www.cnn.com/2026/12/12/entertainment/travis-kelce-taylor-swift-pregnancy-rumors"
+    },
+    {
+      "claim": "Swift and Kelce were seen leaving a hospital after a pregnancy checkup",
+      "status": "No evidence",
+      "kind": "no",
+      "why": "A viral Dec 17 X post makes this claim; no reputable outlet reports it, and news checks on Dec 18 found no statement from Swift, Kelce or her rep.",
+      "url": "https://x.com/CuteAira01/status/2133605296048402681"
     },
     {
       "claim": "Kelce's podcast comment about fatherhood confirms a pregnancy",
@@ -331,7 +343,7 @@ footer{border-top:6px solid var(--ink)}
       "claim": "Swift \"just responded\" to the rumours",
       "status": "No evidence",
       "kind": "no",
-      "why": "Checked again Dec 17: her only X post this month is still the one about her THR interview with Julia Roberts.",
+      "why": "Checked again Dec 18: her only X post this month is still the one about her THR interview with Julia Roberts.",
       "url": "https://x.com/taylorswift13/status/2128273056179065000"
     },
     {
@@ -508,6 +520,10 @@ footer{border-top:6px solid var(--ink)}
     {
       "date": "Dec 17",
       "text": "No statement confirming or denying a pregnancy. Kelce spoke on his podcast about a parenting phrase he wants to use with his future kids, which Sports Illustrated and others covered as a hint, not an announcement. Polymarket before-2027 odds 14% (down 8 pts this week; 12% at the last check), before-2028 78% (down 9 pts this week)."
+    },
+    {
+      "date": "Dec 18",
+      "text": "No new developments: no statement confirming or denying a pregnancy. A viral X post claimed the couple left a hospital after a pregnancy checkup, which no reputable outlet reports. Polymarket before-2027 odds 14% (down 8.5 pts this week; 14% at the last check), before-2028 76% (down 7.5 pts this week)."
     }
   ],
   "method": "Updated once a day by Claude running the last30days research skill: it searches the past 30 days of Reddit, X, YouTube, Hacker News, Polymarket and news feeds, then checks the news for any statement from Swift, Kelce or her rep.",
@@ -515,7 +531,7 @@ footer{border-top:6px solid var(--ink)}
     "Reddit blocks its own search from this network, so Reddit comes from the Taylor Swift forums and an archive service.",
     "TikTok and Instagram are not searched yet (they need a ScrapeCreators key).",
     "X runs through a logged-in Firefox session; if that login lapses, X drops out.",
-    "YouTube search failed again on Dec 17 (and on Dec 11 to 16), so no videos were checked those days. YouTube comments also failed to load on Dec 10."
+    "YouTube search failed again on Dec 18 (and on Dec 11 to 17), so no videos were checked those days. YouTube comments also failed to load on Dec 10."
   ],
   "footer": "Built from public posts, articles and prediction-market odds. Quotes are short excerpts attributed to their authors. Nothing here is a confirmed fact unless the Claims table says so."
 }
